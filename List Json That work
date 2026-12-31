@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+  "height": 180,
+  "width": 340,
+  "hideSelection": false,
+  "fillHorizontally": false,
+  "formatter": {
+    "elmType": "div",
+    "attributes": {
+      "class": "sp-card-container"
+    },
+    "style": {
+      "height": "100%",
+      "overflow": "hidden",
+      "box-sizing": "border-box"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "attributes": {
+          "class": "ms-bgColor-white sp-css-borderColor-neutralLight sp-card-borderHighlight sp-card-subContainer"
+        },
+        "style": {
+          "box-sizing": "border-box",
+          "overflow": "hidden",
+          "height": "100%"
+        },
+        "children": [
+          {
+            "elmType": "div",
+            "style": {
+              "padding": "18px",
+              "box-sizing": "border-box"
+            },
+            "children": [
+              {
+                "elmType": "div",
+                "style": {
+                  "display": "flex",
+                  "align-items": "center"
+                },
+                "children": [
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "display": "flex",
+                      "align-items": "center",
+                      "justify-content": "center",
+                      "flex-shrink": "0",
+                      "width": "72px",
+                      "height": "72px",
+                      "margin-right": "14px",
+                      "border-radius": "50%",
+                      "overflow": "hidden",
+                      "background-color": "#E0E6FA"
+                    },
+                    "children": [
+                      {
+                        "elmType": "img",
+                        "attributes": {
+                          "src": "=getThumbnailImage([$PersonImage], 400, 400)",
+                          "title": "[$PersonName.title]"
+                        },
+                        "style": {
+                          "display": "=if([$PersonImage] == '', 'none', '')",
+                          "width": "72px",
+                          "height": "72px",
+                          "object-fit": "cover"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "style": {
+                          "display": "=if([$PersonImage] == '', '', 'none')",
+                          "font-size": "22px",
+                          "font-weight": "700",
+                          "color": "#1B0A57"
+                        },
+                        "txtContent": "=toUpperCase(substring([$PersonName.title], 0, 1) + if(indexOf([$PersonName.title], ' ') > 0, substring([$PersonName.title], indexOf([$PersonName.title], ' ') + 1, indexOf([$PersonName.title], ' ') + 2), ''))"
+                      }
+                    ]
+                  },
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "min-width": "0",
+                      "overflow": "hidden"
+                    },
+                    "children": [
+                      {
+                        "elmType": "div",
+                        "attributes": {
+                          "title": "[$PersonName.title]"
+                        },
+                        "style": {
+                          "font-size": "16px",
+                          "font-weight": "700",
+                          "line-height": "24px",
+                          "color": "#1B0A57",
+                          "white-space": "nowrap",
+                          "overflow": "hidden",
+                          "text-overflow": "ellipsis"
+                        },
+                        "txtContent": "[$PersonName.title]"
+                      },
+                      {
+                        "elmType": "div",
+                        "attributes": {
+                          "title": "[$Designation]"
+                        },
+                        "style": {
+                          "font-size": "13px",
+                          "line-height": "18px",
+                          "max-height": "36px",
+                          "overflow": "hidden",
+                          "color": "#333333"
+                        },
+                        "txtContent": "[$Designation]"
+                      },
+                      {
+                        "elmType": "a",
+                        "attributes": {
+                          "href": "[$CTA]",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer",
+                          "title": "[$CTA.desc]"
+                        },
+                        "style": {
+                          "display": "block",
+                          "font-size": "13px",
+                          "font-weight": "600",
+                          "line-height": "20px",
+                          "color": "#6B2FA0",
+                          "text-decoration": "none",
+                          "white-space": "nowrap",
+                          "overflow": "hidden",
+                          "text-overflow": "ellipsis"
+                        },
+                        "txtContent": "[$CTA.desc]"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "elmType": "div",
+                "attributes": {
+                  "title": "[$Description]"
+                },
+                "style": {
+                  "margin-top": "12px",
+                  "font-size": "13px",
+                  "line-height": "18px",
+                  "max-height": "36px",
+                  "overflow": "hidden",
+                  "color": "#444444"
+                },
+                "txtContent": "[$Description]"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
